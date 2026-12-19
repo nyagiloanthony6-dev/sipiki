@@ -4,11 +4,12 @@
 // ============================================================================
 
 /** The mark: a bold white S on an orange tile. Reads well as a favicon and as a phone home-screen icon. */
-export function LogoMark({ className = "", style }) {
+export function LogoMark({ className = "", style, dark = false }) {
   return (
     <svg viewBox="0 0 64 64" className={className} style={style} aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="16" fill="#ea580c" />
+      <rect width="64" height="64" rx="16" fill={dark ? "#3B3FC4" : "#2D2F8F"} />
       <path d="M44 21 C44 11 20 11 20 23 C20 35 44 29 44 41 C44 53 20 53 20 43" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" />
+      <circle cx="49" cy="49" r="5" fill="#F2A007" />
     </svg>
   );
 }
@@ -18,7 +19,7 @@ export function LogoMark({ className = "", style }) {
 export function Wordmark({ size = "text-2xl", dark = false, tagline = false }) {
   return (
     <span className={`${size} inline-flex items-center gap-[0.3em] leading-none ${dark ? "text-white" : "text-slate-900"}`} role="img" aria-label="Sipiki">
-      <LogoMark className="flex-none" style={{ height: "1.25em", width: "1.25em" }} />
+      <LogoMark dark={dark} className="flex-none" style={{ height: "1.25em", width: "1.25em" }} />
       <span aria-hidden="true" className="font-black tracking-[0.04em]">SIPIKI</span>
       {tagline && (
         <>
